@@ -467,12 +467,6 @@ pnpm --filter @workspace/dukaansathi run typecheck
 
 ---
 
-# Prototype
-
-DukaanSathi is currently implemented as an Expo-based mobile application prototype demonstrating the complete retail-management workflow across customer credit, inventory, billing, supplier restocking, and business insights.
-
----
-
 # HACQUIRE 2026
 
 **Team:** BRUTEFORCE
