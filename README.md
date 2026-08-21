@@ -1,76 +1,496 @@
-Credit Recovery Pro
-Offline Credit Management. Smarter Collections. Better Cash Flow.
+Absolutely. Since this is the **main DukaanSathi repository**, the README should present the **entire application first**, and then clearly explain the two assets you're submitting for HACQUIRE: **Credit Recovery Pro** and **SupplierFlow Pro**.
 
-Credit Recovery Pro is a modular customer credit and repayment management component designed for small businesses and retail applications. It provides a simple way to maintain customer credit records, track outstanding balances, add new credit, record repayments, and keep credit information available even when the application is operating offline.
+I've based this on the actual README/source in your ZIP, so I haven't added features that your code doesn't currently contain.
 
-Product Overview
-Credit Recovery Pro is a ready-to-integrate credit ledger module for applications that need to manage customer accounts and outstanding payments.
+You can replace your current GitHub `README.md` with this:
 
-The module focuses on simplifying credit management by providing a centralized customer ledger where businesses can view customer information, monitor outstanding balances, record new credit transactions, and update balances when payments are received.
+# DukaanSathi
 
-The component is designed for React Native and Expo applications and uses local persistence so that credit information remains available without requiring a continuously active backend connection.
+**Smarter Kirana Management. Simpler Business. Better Decisions.**
 
-Core Product Features
-1. Customer Credit Ledger
-Maintains individual customer records containing essential customer information and their current outstanding credit balance.
+**DukaanSathi** is an offline-first mobile business management application designed for kirana and general-store owners. It brings customer credit management, inventory tracking, billing, supplier restocking, and business insights together in a single mobile application.
 
-2. Customer Management
-Allows businesses to add and maintain customers within the credit ledger, including customer name and phone information for easy identification.
+The platform is designed around the everyday workflow of small retailers, helping them manage their shop without depending on a constant internet connection.
 
-3. Credit Addition
-Enables users to add new credit to an existing customer's account and automatically updates the customer's outstanding balance.
+---
 
-4. Payment Recording
-Allows users to record repayments made by customers, reducing the corresponding outstanding balance and keeping the ledger up to date.
+## Product Overview
 
-5. Outstanding Balance Tracking
-Provides a clear view of the amount currently owed by each customer, making it easier for businesses to identify pending collections.
+Small retail businesses often manage customer credit, inventory, billing, and supplier orders manually or across multiple disconnected systems.
 
-6. Offline Data Persistence
-Credit and customer information is stored locally using AsyncStorage, allowing the module to retain data between application sessions without depending on a continuously available network connection.
+DukaanSathi brings these workflows together into one unified mobile platform.
 
-Module Role
-Credit Recovery Pro acts as the credit-management layer of a larger business application.
+The application provides a centralized dashboard for monitoring daily sales, outstanding customer credit, low-stock products, estimated profit, recent sales, and important actions requiring attention.
 
-It can be integrated into retail, small-business, inventory, billing, or point-of-sale applications that need a dedicated customer credit management system.
+The application follows an **offline-first architecture**, with local data persistence allowing core business information to remain available across application sessions without requiring a continuously active network connection.
 
-The module can work alongside other business features such as inventory management, billing, sales analytics, and supplier management while maintaining its own customer-credit functionality.
+The platform is built using React Native and Expo with TypeScript, making it suitable for cross-platform mobile deployment.
 
-Technology Stack
-React Native
-Expo
-TypeScript
-React Context API
-AsyncStorage
-Dependencies
-The module requires:
+---
 
-React Native / Expo environment
-TypeScript
-@react-native-async-storage/async-storage
-The component uses local storage for maintaining customer and credit information across application sessions.
+# Core Product Features
 
-Integration
-Credit Recovery Pro can be integrated into an existing React Native or Expo application by importing the credit-management UI and its associated store logic.
+## 1. Unified Business Dashboard
 
-Basic Integration Flow
-Install the required AsyncStorage dependency.
-Add the Credit Recovery Pro module to the React Native/Expo project.
-Include the provided store/provider in the application's component hierarchy.
-Connect the Credit Recovery Pro screen to the application's navigation.
-Use the provided customer and credit-management functions to manage customer balances.
-Development Roadmap
-Phase 1 — Core Credit Management
-Customer creation, credit addition, repayment recording, outstanding balance tracking, and local persistence.
+A centralized dashboard provides a quick overview of the store's current business activity.
 
-Phase 2 — Application Integration
-Integration with billing, inventory, sales, and customer-management systems.
+The dashboard includes:
 
-Phase 3 — Extended Credit Intelligence
-Future extensions can include repayment reminders, credit history analytics, overdue tracking, customer risk indicators, and automated collection workflows.
+* Today's sales summary
+* Total credit due
+* Low-stock product count
+* Profit estimate
+* Quick actions
+* Products requiring attention
+* Recent sales
 
-Product Goal
-Transform manual customer-credit tracking into a simple, reliable, and reusable digital credit ledger—helping businesses maintain accurate outstanding balances, record repayments efficiently, and manage customer credit without relying on constant network connectivity.
+This allows store owners to understand the current state of their business without navigating through multiple screens.
 
-Prototype
-Credit Recovery Pro is implemented as part of the DukaanSathi business management application and is designed to be extracted and integrated as an independent modular feature.
+---
+
+## 2. CreditKhata — Customer Credit Management
+
+CreditKhata provides a digital customer credit ledger for managing outstanding payments.
+
+Core capabilities include:
+
+* Customer list
+* Outstanding customer balances
+* Add new customers
+* Add credit to customer accounts
+* Record customer payments
+* Offline persistence of customer and credit information
+
+The module replaces manual credit-book tracking with a structured digital ledger.
+
+### HACQUIRE Asset: Credit Recovery Pro
+
+**Credit Recovery Pro** is the modular version of the CreditKhata functionality designed to be independently integrated into other React Native or Expo applications.
+
+It provides:
+
+* Customer credit records
+* Customer management
+* Credit addition
+* Payment recording
+* Outstanding balance tracking
+* Offline local persistence
+
+### Value Proposition
+
+A ready-to-integrate customer credit ledger that helps businesses maintain accurate outstanding balances, record repayments, and manage customer credit without relying on constant network connectivity.
+
+### Technology
+
+* React Native
+* Expo
+* TypeScript
+* React Context API
+* AsyncStorage
+
+---
+
+## 3. StockPulse — Inventory Management
+
+StockPulse provides inventory management capabilities for products sold by the store.
+
+Core capabilities include:
+
+* Product listing
+* Increase and decrease stock
+* Add new products
+* Product categories
+* Selling price management
+* Starting quantity
+* Low-stock thresholds
+* Low-stock highlighting
+
+The system makes it easier for store owners to identify products that require replenishment and maintain accurate inventory quantities.
+
+---
+
+## 4. BillSnap — Billing & Payment Management
+
+BillSnap provides a mobile billing workflow for recording sales and updating the corresponding business records.
+
+Core capabilities include:
+
+* New bill creation
+* Product selection
+* Quantity validation
+* Cash payments
+* UPI payments
+* Credit payments
+* Customer selection for credit transactions
+* Automatic inventory reduction
+* Automatic customer credit-ledger updates
+* Sale history updates
+
+When a sale is completed, the application updates the relevant inventory and, when applicable, the customer's outstanding credit balance.
+
+---
+
+## 5. SupplierFlow — Intelligent Restocking Workflow
+
+SupplierFlow helps store owners convert low-stock information into actionable supplier orders.
+
+Core capabilities include:
+
+* Low-stock order suggestions
+* Suggested restock quantities
+* Purchase-order summary
+* WhatsApp share action placeholder
+
+SupplierFlow identifies products that require replenishment and generates suggested quantities, reducing the manual effort involved in preparing supplier orders.
+
+### HACQUIRE Asset: SupplierFlow Pro
+
+**SupplierFlow Pro** is the modular version of the SupplierFlow functionality designed to be integrated into other inventory and retail-management applications.
+
+It converts low-stock inventory information into actionable reorder suggestions and a purchase-order summary.
+
+### Value Proposition
+
+Automatically converts low-stock inventory alerts into suggested reorder quantities and a ready-to-share purchase-order summary, reducing manual stock monitoring and supplier-order preparation.
+
+### Technology
+
+* React Native
+* Expo
+* TypeScript
+* React Context API
+
+---
+
+## 6. Insights — Business Analytics
+
+The Insights section provides an overview of important business metrics and sales information.
+
+It includes:
+
+* Today's sales
+* Total credit due
+* Low-stock count
+* Monthly sales chart
+* Payment-method breakdown
+* Best-selling product summary
+
+This allows store owners to understand their sales performance and identify important business trends from a single interface.
+
+---
+
+# Offline-First Architecture
+
+DukaanSathi is designed with offline usability in mind.
+
+Core application data is persisted locally using **AsyncStorage** through a React Context-based store.
+
+The local store manages:
+
+* Products
+* Customers
+* Customer credit
+* Sales
+* Inventory quantities
+* Product information
+
+This allows important business information to remain available across application sessions without requiring a continuously active network connection.
+
+---
+
+# Data & State Management
+
+The application uses a centralized React Context store to manage core application data.
+
+The store exposes operations for:
+
+* Adding customers
+* Adjusting customer credit
+* Adjusting inventory
+* Adding products
+* Completing sales
+* Resetting application data
+
+Sales transactions can automatically update inventory and customer credit balances when a transaction is completed using the Credit payment method.
+
+---
+
+# Application Architecture
+
+The main mobile application is built using an Expo Router structure.
+
+### App Shell
+
+`app/_layout.tsx`
+
+Responsible for:
+
+* Root application layout
+* Providers
+* Fonts
+* Error boundary integration
+
+### Main Application
+
+`app/(tabs)/index.tsx`
+
+Contains:
+
+* Main dashboard
+* Custom navigation
+* CreditKhata
+* StockPulse
+* BillSnap
+* SupplierFlow
+* Insights
+
+### Data Store
+
+`lib/store.tsx`
+
+Contains:
+
+* Application data models
+* React Context state management
+* AsyncStorage persistence
+* Customer operations
+* Credit operations
+* Inventory operations
+* Product operations
+* Sales operations
+
+---
+
+# Technology Stack
+
+### Mobile Application
+
+* React Native
+* Expo
+* Expo Router
+* TypeScript
+
+### State Management
+
+* React Context API
+* React Hooks
+
+### Local Persistence
+
+* AsyncStorage
+
+### Development
+
+* TypeScript
+* PNPM workspace
+* Expo development environment
+
+---
+
+# Modular Assets
+
+DukaanSathi contains several independently identifiable business modules.
+
+For HACQUIRE, the following two modules are being offered as tradable software assets:
+
+### Asset 1 — Credit Recovery Pro
+
+**Category:** UI Component Kit
+
+**Primary Function:** Customer credit and repayment management
+
+**Core Capabilities:**
+
+* Customer management
+* Credit ledger
+* Add credit
+* Record payments
+* Outstanding balance tracking
+* Offline persistence
+
+### Asset 2 — SupplierFlow Pro
+
+**Category:** Other Modular Component
+
+**Primary Function:** Inventory-based supplier restocking workflow
+
+**Core Capabilities:**
+
+* Low-stock detection
+* Restock suggestions
+* Suggested reorder quantities
+* Purchase-order summary
+* Share workflow
+
+Both assets are derived from the core DukaanSathi application and are intended to be separated into standalone repositories for independent integration.
+
+---
+
+# Integration
+
+The modular assets are designed for integration into React Native and Expo applications.
+
+## Credit Recovery Pro
+
+The module can be integrated by:
+
+1. Adding the Credit Recovery Pro component and associated store logic.
+2. Installing the required AsyncStorage dependency.
+3. Wrapping the application or relevant navigation tree with the provided store provider.
+4. Connecting the Credit Recovery Pro screen to the application's navigation.
+5. Connecting customer and credit operations to the buyer application's workflow.
+
+## SupplierFlow Pro
+
+The module can be integrated by:
+
+1. Adding the SupplierFlow component to the buyer's React Native/Expo project.
+2. Connecting the module to the buyer's inventory data.
+3. Providing product quantities and low-stock thresholds.
+4. Using the module's restocking logic to generate suggested quantities.
+5. Connecting the generated purchase-order summary to the buyer's preferred sharing workflow.
+
+---
+
+# Development Roadmap
+
+## Phase 1 — Core Retail Management
+
+Completed core application modules:
+
+* Business dashboard
+* Customer credit management
+* Inventory management
+* Billing
+* Supplier restocking
+* Business insights
+* Offline data persistence
+
+## Phase 2 — Modularization
+
+Separate major business functions into reusable modules that can be integrated into other applications.
+
+Current HACQUIRE modular assets:
+
+* Credit Recovery Pro
+* SupplierFlow Pro
+
+## Phase 3 — Extended Business Intelligence
+
+Potential future improvements include:
+
+* Advanced credit history
+* Repayment reminders
+* Overdue tracking
+* Customer credit analytics
+* More advanced inventory forecasting
+* Supplier management
+* Automated supplier communication
+* Expanded sales analytics
+
+---
+
+# Product Goal
+
+DukaanSathi aims to transform everyday kirana-store management from fragmented manual workflows into a single, simple, mobile-first business platform.
+
+The goal is to help store owners:
+
+* Track sales
+* Manage customer credit
+* Monitor inventory
+* Generate bills
+* Identify products requiring restocking
+* Prepare supplier orders
+* Understand business performance
+
+—all from one application designed to remain useful even in offline-first environments.
+
+---
+
+# Project Structure
+
+```text
+dukaansathi/
+│
+├── app/
+│   ├── _layout.tsx
+│   ├── +not-found.tsx
+│   │
+│   └── (tabs)/
+│       ├── _layout.tsx
+│       └── index.tsx
+│
+├── components/
+│   ├── AppIcon.tsx
+│   ├── ErrorBoundary.tsx
+│   ├── ErrorFallback.tsx
+│   └── KeyboardAwareScrollViewCompat.tsx
+│
+├── constants/
+│   └── colors.ts
+│
+├── hooks/
+│   └── useColors.ts
+│
+├── lib/
+│   └── store.tsx
+│
+├── scripts/
+│   └── build.js
+│
+├── server/
+│   └── serve.js
+│
+├── app.json
+├── babel.config.js
+├── metro.config.js
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+# Running the Application
+
+From the workspace root:
+
+```bash
+pnpm install
+```
+
+Then run the application:
+
+```bash
+pnpm --filter @workspace/dukaansathi run dev
+```
+
+To run TypeScript type checking:
+
+```bash
+pnpm --filter @workspace/dukaansathi run typecheck
+```
+
+---
+
+# Prototype
+
+DukaanSathi is currently implemented as an Expo-based mobile application prototype demonstrating the complete retail-management workflow across customer credit, inventory, billing, supplier restocking, and business insights.
+
+---
+
+# HACQUIRE 2026
+
+**Team:** BRUTEFORCE
+**Team ID:** HA-027-6575
+**Track:** PS-08
+
+### Tradable Assets
+
+**Credit Recovery Pro**
+Customer credit and repayment management module.
+
+**SupplierFlow Pro**
+Inventory-based supplier restocking and purchase-order generation module.
+
+---
