@@ -1,9 +1,3 @@
-Absolutely. Since this is the **main DukaanSathi repository**, the README should present the **entire application first**, and then clearly explain the two assets you're submitting for HACQUIRE: **Credit Recovery Pro** and **SupplierFlow Pro**.
-
-I've based this on the actual README/source in your ZIP, so I haven't added features that your code doesn't currently contain.
-
-You can replace your current GitHub `README.md` with this:
-
 # DukaanSathi
 
 **Smarter Kirana Management. Simpler Business. Better Decisions.**
