@@ -1,0 +1,21 @@
+function Home({ open }: { open: (modal: ModalName) => void }) {
+  const { data } = useStore();
+  const due = data.customers.reduce((sum, customer) => sum + customer.balance, 0);
+  const low = data.products.filter((product) => product.qty <= product.low);
+  const sales = data.sales.filter((sale) => sale.date.startsWith('Today')).reduce((sum, sale) => sum + sale.total, 0);
+  return <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+    <Header title="Good morning, Ramesh" sub="Friday, 21 August 2026" action="bell" onAction={() => Alert.alert('You’re all caught up', 'No new shop alerts right now.')} />
+    <View style={styles.offline}><View style={styles.dot} /><Text style={styles.offlineText}>Offline Mode</Text><Text style={styles.offlineSub}>Data saved locally</Text><AppIcon name="shield" size={15} color={C.green} /></View>
+    <View style={styles.hero}><Text style={styles.eyebrow}>TODAY AT A GLANCE</Text><Text style={styles.heroValue}>{money(sales)}</Text><Text style={styles.heroSub}>sales so far today</Text><View style={styles.ring}><AppIcon name="trending-up" size={22} color="#A9DDB8" /><Text style={styles.ringText}>+12%</Text></View></View>
+    <View style={styles.stats}><Stat icon="credit-card" label="Credit due" value={money(due)} color={C.primary} /><Stat icon="package" label="Low stock" value={String(low.length)} color={C.destructive} /><Stat icon="bar-chart-2" label="Profit estimate" value={money(12650)} color={C.green} /></View>
+    <Text style={styles.section}>Quick actions</Text><View style={styles.actions}>
+      <QuickAction featured icon="file-plus" label="New bill" color={C.primary} onPress={() => open('bill')} />
+      <View style={styles.quickColumn}>
+        <QuickAction icon="user-plus" label="Add credit" color={C.navy} onPress={() => open('customer')} />
+        <QuickAction icon="box" label="Add stock" color={C.green} onPress={() => open('inventory')} />
+      </View>
+    </View>
+    <Text style={styles.section}>Needs your attention</Text><View style={styles.card}>{low.slice(0, 3).map((product) => <ProductRow key={product.id} product={product} />)}</View>
+    <Text style={styles.section}>Recent sales</Text><View style={styles.card}>{data.sales.slice(0, 3).map((sale) => <SaleRow key={sale.id} sale={sale} />)}</View>
+  </ScrollView>;
+}
