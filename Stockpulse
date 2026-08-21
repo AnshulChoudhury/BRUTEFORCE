@@ -1,0 +1,7 @@
+function Inventory({ open }: { open: (modal: ModalName) => void }) {
+  const { data, adjustInventory } = useStore();
+  return <ScrollView contentContainerStyle={styles.scroll}><Header title="StockPulse" sub={`${data.products.length} products · live inventory`} action="plus" onAction={() => open('product')} />
+    <ModuleIntro icon="package" title="Inventory manager" text="Use + or − to update stock instantly. Changes remain saved offline." />
+    <View style={styles.card}>{data.products.map((product) => <View style={styles.inventoryRow} key={product.id}><View style={styles.rowIcon}><AppIcon name="box" size={16} color={product.qty <= product.low ? C.primary : C.green} /></View><View style={{ flex: 1 }}><Text style={styles.rowTitle}>{product.name}</Text><Text style={styles.rowSub}>{product.category} · Sell {money(product.sell)} · Limit {product.low}</Text></View><Pressable style={styles.stepper} onPress={() => adjustInventory(product.id, -1)}><AppIcon name="minus" size={16} color={C.primary} /></Pressable><Text style={[styles.stockNumber, { color: product.qty <= product.low ? C.primary : C.green }]}>{product.qty}</Text><Pressable style={styles.stepper} onPress={() => adjustInventory(product.id, 1)}><AppIcon name="plus" size={16} color={C.green} /></Pressable></View>)}</View>
+  </ScrollView>;
+}
